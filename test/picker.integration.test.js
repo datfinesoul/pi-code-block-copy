@@ -15,7 +15,7 @@ test("installed Pi picker: expansion, sizing, navigation, selection and copy pay
   const { visibleWidth } = await import(tuiPath);
   const { default: extension } = await jiti.import('../extensions/code-block-copy/index.ts');
   let command;
-  extension({ registerShortcut() {}, registerCommand(_name, value) { command = value; } });
+  extension({ on() {}, registerShortcut() {}, registerCommand(_name, value) { command = value; } });
   const code = '{\n  "name": "demo",\n  "enabled": true\n}';
   const long = Array.from({length: 18}, (_, i) => `line ${i}`).join('\n');
   // Quoted source must reach the picker and copy payload without losing code indentation.

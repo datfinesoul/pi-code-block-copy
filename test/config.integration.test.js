@@ -25,7 +25,7 @@ export const copyToClipboard = async text => { copied.push(text); };
     const { default: extension } = await jiti.import("../extensions/code-block-copy/index.ts");
     const host = await jiti.import(stub);
     let command, shortcut;
-    extension({ registerCommand(_name, value) { command = value; }, registerShortcut(_key, value) { shortcut = value; } });
+    extension({ on() {}, registerCommand(_name, value) { command = value; }, registerShortcut(_key, value) { shortcut = value; } });
     mkdirSync(join(root, ".pi"));
     const configPath = join(root, ".pi/code-block-copy.json");
     const setLimit = value => writeFileSync(configPath, JSON.stringify({ recentMessageLimit: value }));

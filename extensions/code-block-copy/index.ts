@@ -295,7 +295,10 @@ async function runCodeBlockCopy(ctx: ExtensionContext, args: string): Promise<vo
   if (chosen && chosen.length > 0) await copyItems(chosen, ctx);
 }
 
+import { registerConfigurationGuidance } from "../../src/configuration-guidance.ts";
+
 export default function codeBlockCopy(pi: ExtensionAPI) {
+  registerConfigurationGuidance(pi, import.meta.url);
   pi.registerShortcut(Key.ctrl(Key.backtick), {
     description: "Copy a code block from a recent assistant message",
     handler: (ctx) => runCodeBlockCopy(ctx, ""),
